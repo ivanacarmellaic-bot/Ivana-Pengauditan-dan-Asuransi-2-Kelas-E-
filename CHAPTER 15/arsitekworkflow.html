@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arsitektur Workflow Simulasi UNIVERSAL_OBE_SIMULATOR</title>
+<!-- Memuat font dari Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Gaya Dasar & Layout */
+  body {
+    font-family: 'Geist', sans-serif;
+    background-color: #f5f5f5;
+    color: #2d3142;
+    margin: 0;
+    padding: 24px 12px;
+    display: flex;
+    justify-content: center;
+  }
+  .container {
+    width: 100%;
+    max-width: 960px;
+    background: #ffffff;
+    border: 1px solid rgba(45, 49, 66, 0.12);
+    border-radius: 8px;
+    padding: 32px 24px;
+    box-sizing: border-box;
+  }
+  .header {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+  .eyebrow {
+    display: inline-block;
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #4f5d75;
+    background-color: #f0f2f5;
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+    border: 1px solid rgba(45, 49, 66, 0.08);
+  }
+  h1 {
+    font-family: 'Geist', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+    color: #2d3142;
+    letter-spacing: -0.02em;
+  }
+  .subtitle {
+    font-size: 14px;
+    color: #4f5d75;
+    margin: 0;
+    line-height: 1.5;
+  }
+  
+  /* Desain Diagram SVG */
+  svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: #ffffff;
+  }
+
+  /* Animasi Hover Halus untuk Interaktivitas */
+  .block-group {
+    transition: transform 0.2s ease, filter 0.2s ease;
+    cursor: pointer;
+  }
+  .block-group:hover {
+    transform: translateY(-2px);
+    filter: drop-shadow(0 4px 12px rgba(45, 49, 66, 0.08));
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <!-- Header Title -->
+  <div class="header">
+    <div class="eyebrow">OBE & HOTS SIMULATION ARCHITECTURE</div>
+    <h1>Arsitektur Workflow Simulasi Auditing II</h1>
+    <p class="subtitle">Integrasi Kerangka <strong>UNIVERSAL_OBE_SIMULATOR</strong> dengan Standar Auditing Arens et al. (Edisi ke-18, 2023)</p>
+  </div>
+  
+  <!-- Diagram Interaktif Terstruktur -->
+  <svg viewBox="0 0 880 640" role="img" aria-labelledby="sim-arch-title sim-arch-desc">
+    <title id="sim-arch-title">Arsitektur Workflow Simulasi UNIVERSAL_OBE_SIMULATOR</title>
+    <desc id="sim-arch-desc">Diagram visual bertumpuk (Layer Stack) yang menampilkan 4 blok pengungkapan progresif simulasi audit terintegrasi dengan standar Arens edisi 18.</desc>
+    
+    <defs>
+      <!-- Definisi Marker Panah -->
+      <marker id="arrow" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto">
+        <polygon points="0 1, 8 4, 0 7" fill="#4f5d75"/>
+      </marker>
+      <marker id="arrow-accent" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto">
+        <polygon points="0 1, 8 4, 0 7" fill="#eb6c36"/>
+      </marker>
+      <marker id="arrow-link" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto">
+        <polygon points="0 1, 8 4, 0 7" fill="#2e5aa8"/>
+      </marker>
+    </defs>
+
+    <!-- Canvas Background -->
+    <rect width="100%" height="100%" fill="#ffffff" rx="6"/>
+
+    <!-- BLOCK 1: Graph Layer -->
+    <g class="block-group" transform="translate(40, 20)">
+      <rect width="800" height="110" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+      
+      <!-- Lencana Taksonomi -->
+      <rect x="16" y="14" width="94" height="20" rx="4" fill="rgba(45,49,66,0.06)"/>
+      <text x="63" y="28" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace" font-weight="600" text-anchor="middle" letter-spacing="0.04em">C4 - ANALYZING</text>
+      
+      <!-- Judul Blok -->
+      <text x="120" y="28" fill="#2d3142" font-size="14" font-weight="700" font-family="'Geist', sans-serif">BLOCK 1: The Graph Layer (Dilema Kasus &amp; Shared State JSON)</text>
+      
+      <!-- Konten Alur -->
+      <text x="16" y="56" fill="#2d3142" font-size="11" font-family="'Geist', sans-serif" font-weight="500">Fungsi:</text>
+      <text x="70" y="56" fill="#4f5d75" font-size="11" font-family="'Geist', sans-serif">Inisialisasi Transaksi &amp; Context Tracking via Shared State JSON</text>
+      <text x="70" y="74" fill="#4f5d75" font-size="11" font-family="'Geist', sans-serif">Analisis Keterhubungan Data &amp; Deteksi Anomali Transaksi Awal</text>
+      
+      <!-- Sisi Referensi Teori Arens -->
+      <line x1="550" y1="12" x2="550" y2="98" stroke="rgba(45,49,66,0.12)" stroke-width="0.8" stroke-dasharray="3,3"/>
+      <text x="566" y="30" fill="#2d3142" font-size="11" font-weight="700" font-family="'Geist', sans-serif">Referensi Teori Arens:</text>
+      <text x="566" y="48" fill="#4f5d75" font-size="10" font-family="'Geist', sans-serif">• Bab 6 (Tujuan Audit)</text>
+      <text x="566" y="64" fill="#4f5d75" font-size="10" font-family="'Geist', sans-serif">• Bab 7 (ADA &amp; Evidence)</text>
+      <text x="566" y="80" fill="#4f5d75" font-size="10" font-family="'Geist', sans-serif">• Bab 8 (Planning &amp; Materialitas - SAS 142/145)</text>
+    </g>
+
+    <!-- Penghubung 1 -> 2 (Anomali) -->
+    <path d="M 440,130 L 440,166" stroke="#eb6c36" stroke-width="1.5" marker-end="url(#arrow-accent)" fill="none"/>
+    <rect x="360" y="137" width="160" height="16" rx="4" fill="#ffffff" stroke="#eb6c36" stroke-width="0.8"/>
+    <text x="440" y="149" fill="#eb6c36" font-size="8.5" font-family="'Geist Mono', monospace" font-weight="600" text-anchor="middle" letter-spacing="0.04em">ANOMALY TRIGGERED</text>
+
+    <!-- BLOCK 2: Loop Layer -->
+    <g class="block-group" transform="translate(40, 170)">
+      <rect width="800" height="110" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+      
+      <!-- Lencana Taksonomi -->
+      <rect x="16" y="14" width="94" height="20" rx="4" fill="rgba(45,49,66,0.06)"/>
+      <text x="63" y="28" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace" font-weight="600" text-anchor="middle" letter-spacing="0.04em">C5 - EVALUATING</text>
+      
+      <!-- Judul Blok -->
+      <text x="120" y="28" fill="#2d3142" font-size="14" font-weight="700" font-family="'Geist', sans-serif">BLOCK 2: The Loop Layer (Verifikasi Berulang &amp; Threshold Limit)</text>
+      
+      <!-- Konten Alur -->
+      <text x="16" y="56" fill="#2d3142" font-size="11" font-family="'Geist', sans-serif" font-weight="500">Fungsi:</text>
+      <text x="70" y="56" fill="#4f5d75" font-size="11" font-family="'Geist', sans-serif">Iterative Audit Loop saat Deviasi Melebihi Toleransi / Threshold Limit</text>
+      <text x="70" y="74" fill="#4f5d75" font-size="11" font-family="'Geist', sans-serif">Evaluasi Kecukupan Bukti Audit &amp; Audit Sampling Per Siklus Akun</text>
+      
+      <!-- Sisi Referensi Teori Arens -->
+      <line x1="550" y1="12" x2="550" y2="98" stroke="rgba(45,49,66,0.12)" stroke-width="0.8" stroke-dasharray="3,3"/>
+      <text x="566" y="30" fill="#2d3142" font-size="11" font-weight="700" font-family="'Geist', sans-serif">Referensi Teori Arens:</text>
+      <text x="566" y="48" fill="#4f5d75" font-size="10" font-family="'Geist', sans-serif">• Bab 11-12 (COSO &amp; Internal Control)</text>
+      <text x="566" y="64" fill="#4f5d75" font-size="10" font-family="'Geist', sans-serif">• Bab 13-23 (Audit Siklus Transaksi &amp;</text>
+      <text x="575" y="80" fill="#4f5d75" font-size="10" font-family="'Geist', sans-serif">Sampling)</text>
+    </g>
+
+    <!-- Penghubung 2 -> 3 (Krisis) -->
+    <path d="M 440,280 L 440,316" stroke="#eb6c36" stroke-width="1.5" marker-end="url(#arrow-accent)" fill="none"/>
+    <rect x="360" y="287" width="160" height="16" rx="4" fill="#fff5f2" stroke="#eb6c36" stroke-width="0.8"/>
+    <text x="440" y="299" fill="#eb6c36" font-size="8.5" font-family="'Geist Mono', monospace" font-weight="600" text-anchor="middle" letter-spacing="0.04em">CRISIS SHOCK INJECTED</text>
+
+    <!-- BLOCK 3: Harness Shock Layer (Oranye Sorotan Krisis) -->
+    <g class="block-group" transform="translate(40, 320)">
+      <rect width="800" height="110" rx="6" fill="#fff9f6" stroke="#eb6c36" stroke-width="1.4"/>
+      
+      <!-- Lencana Taksonomi Berwarna -->
+      <rect x="16" y="14" width="94" height="20" rx="4" fill="rgba(235,108,54,0.1)"/>
+      <text x="63" y="28" fill="#eb6c36" font-size="9" font-family="'Geist Mono', monospace" font-weight="600" text-anchor="middle" letter-spacing="0.04em">C6 - CREATING</text>
+      
+      <!-- Judul Blok -->
+      <text x="120" y="28" fill="#2d3142" font-size="14" font-weight="700" font-family="'Geist', sans-serif">BLOCK 3: The Harness Shock Layer (Gangguan Mendadak &amp; Mitigasi)</text>
+      
+      <!-- Konten Alur -->
+      <text x="16" y="56" fill="#2d3142" font-size="11" font-family="'Geist', sans-serif" font-weight="500">Fungsi:</text>
+      <text x="70" y="56" fill="#4f5d75" font-size="11" font-family="'Geist', sans-serif">Injeksi Krisis Lingkungan: Indikasi Fraud, Kerusakan Data / Cybersecurity</text>
+      <text x="70" y="74" fill="#4f5d75" font-size="11" font-family="'Geist', sans-serif">Perancangan Prosedur Audit Darurat &amp; Penyusunan SOP Mitigasi Risiko</text>
+      
+      <!-- Sisi Referensi Teori Arens -->
+      <line x1="550" y1="12" x2="550" y2="98" stroke="rgba(235,108,54,0.2)" stroke-width="0.8" stroke-dasharray="3,3"/>
+      <text x="566" y="30" fill="#2d3142" font-size="11" font-weight="700" font-family="'Geist', sans-serif">Referensi Teori Arens:</text>
+      <text x="566" y="48" fill="#4f5d75" font-size="10" font-family="'Geist', sans-serif">• Bab 10 (Fraud Risk Assessment - SAS 99/145)</text>
+      <text x="566" y="64" fill="#4f5d75" font-size="10" font-family="'Geist', sans-serif">• Bab 24 (Liabilitas Kontinjensi &amp; Event</text>
+      <text x="575" y="80" fill="#4f5d75" font-size="10" font-family="'Geist', sans-serif">Subsequent)</text>
+    </g>
+
+    <!-- Penghubung 3 -> 4 (Sintesis) -->
+    <path d="M 440,430 L 440,466" stroke="#2e5aa8" stroke-width="1.5" marker-end="url(#arrow-link)" fill="none"/>
+    <rect x="350" y="437" width="180" height="16" rx="4" fill="#f4f7fc" stroke="#2e5aa8" stroke-width="0.8"/>
+    <text x="440" y="449" fill="#2e5aa8" font-size="8.5" font-family="'Geist Mono', monospace" font-weight="600" text-anchor="middle" letter-spacing="0.04em">SYNTHESIS &amp; REPORTING</text>
+
+    <!-- BLOCK 4: Matriks Grounding OBE & Rubrik Evaluasi -->
+    <g class="block-group" transform="translate(40, 470)">
+      <rect width="800" height="110" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+      
+      <!-- Lencana Evaluasi -->
+      <rect x="16" y="14" width="94" height="20" rx="4" fill="rgba(46,90,168,0.06)"/>
+      <text x="63" y="28" fill="#2e5aa8" font-size="8" font-family="'Geist Mono', monospace" font-weight="600" text-anchor="middle" letter-spacing="0.02em">OBE EVALUATION</text>
+      
+      <!-- Judul Blok -->
+      <text x="120" y="28" fill="#2d3142" font-size="14" font-weight="700" font-family="'Geist', sans-serif">BLOCK 4: Matriks Grounding OBE &amp; Rubrik Evaluasi (Skor 1-5)</text>
+      
+      <!-- Konten Alur -->
+      <text x="16" y="56" fill="#2d3142" font-size="11" font-family="'Geist', sans-serif" font-weight="500">Fungsi:</text>
+      <text x="70" y="56" fill="#4f5d75" font-size="11" font-family="'Geist', sans-serif">Matriks Perbandingan Teori Akademis Arens vs Logika Simulasi AI</text>
+      <text x="70" y="74" fill="#4f5d75" font-size="11" font-family="'Geist', sans-serif">Penilaian Laporan Evaluasi Simulasi menggunakan Rubrik OBE Standar (Skor 1-5)</text>
+      
+      <!-- Sisi Referensi Teori Arens -->
+      <line x1="550" y1="12" x2="550" y2="98" stroke="rgba(45,49,66,0.12)" stroke-width="0.8" stroke-dasharray="3,3"/>
+      <text x="566" y="30" fill="#2d3142" font-size="11" font-weight="700" font-family="'Geist', sans-serif">Referensi Teori Arens:</text>
+      <text x="566" y="48" fill="#4f5d75" font-size="10" font-family="'Geist', sans-serif">• Bab 3 (Audit Reports &amp; CAMs/KAMs)</text>
+      <text x="566" y="64" fill="#4f5d75" font-size="10" font-family="'Geist', sans-serif">• Bab 24 (Completing Audit &amp; Audit</text>
+      <text x="575" y="80" fill="#4f5d75" font-size="10" font-family="'Geist', sans-serif">Committee)</text>
+    </g>
+
+    <!-- Legenda (Legend Panel) -->
+    <g transform="translate(40, 595)">
+      <line x1="0" y1="0" x2="800" y2="0" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+      
+      <text x="16" y="20" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" font-weight="600" letter-spacing="0.1em">LEGEND</text>
+      
+      <!-- Legenda Item 1 -->
+      <circle cx="100" cy="17" r="5" fill="#2d3142"/>
+      <text x="112" y="20" fill="#4f5d75" font-size="10" font-family="'Geist', sans-serif">Standard Layer</text>
+      
+      <!-- Legenda Item 2 -->
+      <circle cx="230" cy="17" r="5" fill="#eb6c36"/>
+      <text x="242" y="20" fill="#4f5d75" font-size="10" font-family="'Geist', sans-serif">Focal Shock / Crisis Layer</text>
+      
+      <!-- Legenda Item 3 -->
+      <line x1="420" y1="17" x2="450" y2="17" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="3,2"/>
+      <text x="458" y="20" fill="#4f5d75" font-size="10" font-family="'Geist', sans-serif">Arens Edisi 18 Mapping</text>
+    </g>
+  </svg>
+</div>
+</body>
+</html>
